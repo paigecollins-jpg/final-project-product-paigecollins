@@ -594,3 +594,21 @@ select {
     padding: 28px 20px;
   }
 }
+.faq-section {
+  display: block;
+  visibility: visible;
+}
+
+.faq-question {
+  display: block;
+  visibility: visible;
+  opacity: 1;
+  width: 100%;
+  min-height: 45px;
+  color: var(--purple);
+  background: var(--tan);
+}
+
+.faq-answer[hidden] {
+  display: none !important;
+}
