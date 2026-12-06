@@ -96,3 +96,12 @@
 });
 
 
+document.addEventListener("DOMContentLoaded", function () {
+
+  const overviewButton = document.querySelector(".overview-button");
+
+  overviewButton.addEventListener("click", function () {
+    alert("Overview button works!");
+  });
+
+});
