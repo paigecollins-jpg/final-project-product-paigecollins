@@ -1,7 +1,7 @@
 
 document.addEventListener("DOMContentLoaded", function () {
 
-  // FAQ accordion
+
   const faqQuestions = document.querySelectorAll(".faq-question");
 
   faqQuestions.forEach(function (question) {
@@ -11,7 +11,7 @@ document.addEventListener("DOMContentLoaded", function () {
       const answer = document.getElementById(answerId);
       const isOpen = question.getAttribute("aria-expanded") === "true";
 
-      // Close all FAQ answers
+     
       faqQuestions.forEach(function (otherQuestion) {
         otherQuestion.setAttribute("aria-expanded", "false");
 
@@ -24,7 +24,7 @@ document.addEventListener("DOMContentLoaded", function () {
         }
       });
 
-      // Open the clicked answer if it was closed
+
       if (!isOpen && answer) {
         question.setAttribute("aria-expanded", "true");
         answer.hidden = false;
@@ -33,7 +33,7 @@ document.addEventListener("DOMContentLoaded", function () {
   });
 
 
-  // Product information tabs
+ 
   const tabButtons = document.querySelectorAll(".tab-button");
 
   tabButtons.forEach(function (button) {
@@ -60,7 +60,7 @@ document.addEventListener("DOMContentLoaded", function () {
   });
 
 
-  // Signup form
+
   const signupForm = document.getElementById("signup-form");
 
   if (signupForm) {
@@ -79,7 +79,7 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
 
-  // Shopping cart
+
   let itemCount = 0;
 
   const cartForm = document.getElementById("cart-form");
