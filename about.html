@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Learn more about LR.">
+  <title>Meet The Author</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js" defer></script>
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="index.html" aria-label="[Brand name] home">
+        <span class="brand-mark" aria-hidden="true">LR</span>
+        <span>Lillian Reese Books</span>
+      </a>
+      <nav aria-label="Main navigation">
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html" aria-current="page">Meet The Author</a></li>
+          <li><a href="product.html">Newest Release</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="section wrap columns about-hero">
+      <div>
+        <p class="eyebrow">Who is Lillian Reese?</p>
+        <h1>About Reese</h1>
+        <p class="lead">[Write the first part of the brand story. Explain why the product or service exists and what inspired it.]</p>
+      </div>
+      <img src="images/about.jpg" alt="[Describe the image that supports your brand story]">
+    </section>
+
+    <section class="section wrap story-section">
+      <p class="eyebrow">What matters to us</p>
+      <h2>[Second story heading]</h2>
+      <p class="measure">[Write the second section of the brand story. You could describe your process, values, materials, or the people you serve.]</p>
+    </section>
+
+    <section class="section wrap signup-section">
+      <div>
+        <p class="eyebrow">Stay in touch</p>
+        <h2>[Signup heading]</h2>
+        <p>[Explain what someone receives by joining. This is a local demonstration form and does not send or store information.]</p>
+      </div>
+      <form id="signup-form" class="form-card">
+        <label for="full-name">Full name</label>
+        <input id="full-name" name="full-name" type="text" autocomplete="name" required>
+
+        <label for="email">Email address</label>
+        <input id="email" name="email" type="email" autocomplete="email" required>
+
+        <label for="interest">I'm interested in</label>
+        <select id="interest" name="interest" required>
+          <option value="">Choose one</option>
+          <option value="product-updates">Product updates</option>
+          <option value="news">News and stories</option>
+          <option value="events">Events and offers</option>
+        </select>
+
+        <button class="button" type="submit">Join the list</button>
+        <p id="signup-status" class="status" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <p>© [Year] [Brand name]</p>
+      <nav aria-label="Footer navigation">
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html" aria-current="page">About</a></li>
+          <li><a href="product.html">Product</a></li>
+        </ul>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

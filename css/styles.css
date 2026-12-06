@@ -14,7 +14,7 @@ body {
   margin: 0;
   padding: 24px;
   font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif'
-  font-size: 18px;
+  font-size 18px;
   line-height: 1.5;
   background-color: var(--cream);
   color: var(--purple);
