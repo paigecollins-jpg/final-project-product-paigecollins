@@ -34,7 +34,26 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
  
-  const tabButtons = document.querySelectorAll(".tab-button");
+ const targetId = button.getAttribute("data-tab");
+
+    document.querySelectorAll(".tab-button").forEach(function (tab) {
+      tab.setAttribute("aria-pressed", "false");
+    });
+
+    document.querySelectorAll(".tab-panel").forEach(function (panel) {
+      panel.hidden = true;
+    });
+
+    button.setAttribute("aria-pressed", "true");
+
+    const targetPanel = document.getElementById(targetId);
+
+    if (targetPanel) {
+      targetPanel.hidden = false;
+    }
+
+  });
+
 
   tabButtons.forEach(function (button) {
     button.addEventListener("click", function () {
