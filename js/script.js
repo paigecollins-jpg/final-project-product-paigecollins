@@ -1,48 +1,96 @@
-$(function () {
-  $(".tab-button").on("click", function () {
-    const button = $(this);
-    const targetId = button.attr("data-tab");
+\document.addEventListener("DOMContentLoaded", function () {
 
-    $(".tab-button").attr("aria-pressed", "false");
-    button.attr("aria-pressed", "true");
-    $(".tab-panel").prop("hidden", true);
-    $("#" + targetId).prop("hidden", false);
+  // Overview and Features tabs
+  const tabButtons = document.querySelectorAll(".tab-button");
+  const tabPanels = document.querySelectorAll(".tab-panel");
+
+  tabButtons.forEach(function (button) {
+    button.addEventListener("click", function () {
+      const targetId = button.getAttribute("data-tab");
+
+      tabButtons.forEach(function (tab) {
+        tab.setAttribute("aria-pressed", "false");
+      });
+
+      tabPanels.forEach(function (panel) {
+        panel.hidden = true;
+      });
+
+      button.setAttribute("aria-pressed", "true");
+
+      const targetPanel = document.getElementById(targetId);
+
+      if (targetPanel) {
+        targetPanel.hidden = false;
+      }
+    });
   });
 
+  // FAQ questions
+  const faqQuestions = document.querySelectorAll(".faq-question");
 
-  $(".faq-question").on("click", function () {
-    const question = $(this);
-    const answer = $("#" + question.attr("aria-controls"));
-    const shouldOpen = question.attr("aria-expanded") !== "true";
+  faqQuestions.forEach(function (question) {
+    question.addEventListener("click", function () {
+      const answerId = question.getAttribute("aria-controls");
+      const answer = document.getElementById(answerId);
+      const shouldOpen =
+        question.getAttribute("aria-expanded") !== "true";
 
-    $(".faq-question").attr("aria-expanded", "false");
-    $(".faq-answer").prop("hidden", true);
+      faqQuestions.forEach(function (item) {
+        item.setAttribute("aria-expanded", "false");
 
-    if (shouldOpen) {
-      question.attr("aria-expanded", "true");
-      answer.prop("hidden", false);
-    }
+        const panel = document.getElementById(
+          item.getAttribute("aria-controls")
+        );
+
+        if (panel) panel.hidden = true;
+      });
+
+      if (shouldOpen && answer) {
+        question.setAttribute("aria-expanded", "true");
+        answer.hidden = false;
+      }
+    });
   });
 
+  // Signup form
+  const signupForm = document.getElementById("signup-form");
 
-  $("#signup-form").on("submit", function (event) {
-    event.preventDefault();
-    $("#signup-status").text("Demo signup complete. No information was sent or saved.");
-    this.reset();
-  });
+  if (signupForm) {
+    signupForm.addEventListener("submit", function (event) {
+      event.preventDefault();
 
+      document.getElementById("signup-status").textContent =
+        "Demo signup complete. No information was sent or saved.";
 
+      signupForm.reset();
+    });
+  }
+
+  // Shopping cart
   let itemCount = 0;
-  $("#cart-form").on("submit", function (event) {
-    event.preventDefault();
-    const quantity = Number($("#quantity").val());
+  const cartForm = document.getElementById("cart-form");
 
-    if (!Number.isInteger(quantity) || quantity < 1) {
-      $("#cart-status").text("Please enter a whole-number quantity of at least 1.");
-      return;
-    }
+  if (cartForm) {
+    cartForm.addEventListener("submit", function (event) {
+      event.preventDefault();
 
-    itemCount += quantity;
-    $("#cart-status").text("Demo cart: " + itemCount + (itemCount === 1 ? " item" : " items"));
-  });
+      const quantity = Number(
+        document.getElementById("quantity").value
+      );
+
+      if (!Number.isInteger(quantity) || quantity < 1) {
+        document.getElementById("cart-status").textContent =
+          "Please enter a whole-number quantity of at least 1.";
+        return;
+      }
+
+      itemCount += quantity;
+
+      document.getElementById("cart-status").textContent =
+        "Demo cart: " + itemCount +
+        (itemCount === 1 ? " item" : " items");
+    });
+  }
+
 });
