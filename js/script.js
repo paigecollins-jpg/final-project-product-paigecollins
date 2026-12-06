@@ -1,48 +1,111 @@
-$(function () {
-  $(".tab-button").on("click", function () {
-    const button = $(this);
-    const targetId = button.attr("data-tab");
 
-    $(".tab-button").attr("aria-pressed", "false");
-    button.attr("aria-pressed", "true");
-    $(".tab-panel").prop("hidden", true);
-    $("#" + targetId).prop("hidden", false);
+document.addEventListener("DOMContentLoaded", function () {
+
+  // FAQ accordion
+  const faqQuestions = document.querySelectorAll(".faq-question");
+
+  faqQuestions.forEach(function (question) {
+    question.addEventListener("click", function () {
+
+      const answerId = question.getAttribute("aria-controls");
+      const answer = document.getElementById(answerId);
+      const isOpen = question.getAttribute("aria-expanded") === "true";
+
+      // Close all FAQ answers
+      faqQuestions.forEach(function (otherQuestion) {
+        otherQuestion.setAttribute("aria-expanded", "false");
+
+        const otherAnswer = document.getElementById(
+          otherQuestion.getAttribute("aria-controls")
+        );
+
+        if (otherAnswer) {
+          otherAnswer.hidden = true;
+        }
+      });
+
+      // Open the clicked answer if it was closed
+      if (!isOpen && answer) {
+        question.setAttribute("aria-expanded", "true");
+        answer.hidden = false;
+      }
+    });
   });
 
 
-  $(".faq-question").on("click", function () {
-    const question = $(this);
-    const answer = $("#" + question.attr("aria-controls"));
-    const shouldOpen = question.attr("aria-expanded") !== "true";
+  // Product information tabs
+  const tabButtons = document.querySelectorAll(".tab-button");
 
-    $(".faq-question").attr("aria-expanded", "false");
-    $(".faq-answer").prop("hidden", true);
+  tabButtons.forEach(function (button) {
+    button.addEventListener("click", function () {
 
-    if (shouldOpen) {
-      question.attr("aria-expanded", "true");
-      answer.prop("hidden", false);
-    }
+      const targetId = button.getAttribute("data-tab");
+
+      tabButtons.forEach(function (tab) {
+        tab.setAttribute("aria-pressed", "false");
+      });
+
+      document.querySelectorAll(".tab-panel").forEach(function (panel) {
+        panel.hidden = true;
+      });
+
+      button.setAttribute("aria-pressed", "true");
+
+      const targetPanel = document.getElementById(targetId);
+
+      if (targetPanel) {
+        targetPanel.hidden = false;
+      }
+    });
   });
 
 
-  $("#signup-form").on("submit", function (event) {
-    event.preventDefault();
-    $("#signup-status").text("Demo signup complete. No information was sent or saved.");
-    this.reset();
-  });
+  // Signup form
+  const signupForm = document.getElementById("signup-form");
+
+  if (signupForm) {
+    signupForm.addEventListener("submit", function (event) {
+      event.preventDefault();
+
+      const status = document.getElementById("signup-status");
+
+      if (status) {
+        status.textContent =
+          "Demo signup complete. No information was sent or saved.";
+      }
+
+      signupForm.reset();
+    });
+  }
 
 
+  // Shopping cart
   let itemCount = 0;
-  $("#cart-form").on("submit", function (event) {
-    event.preventDefault();
-    const quantity = Number($("#quantity").val());
 
-    if (!Number.isInteger(quantity) || quantity < 1) {
-      $("#cart-status").text("Please enter a whole-number quantity of at least 1.");
-      return;
-    }
+  const cartForm = document.getElementById("cart-form");
 
-    itemCount += quantity;
-    $("#cart-status").text("Demo cart: " + itemCount + (itemCount === 1 ? " item" : " items"));
-  });
+  if (cartForm) {
+    cartForm.addEventListener("submit", function (event) {
+      event.preventDefault();
+
+      const quantity = Number(
+        document.getElementById("quantity").value
+      );
+
+      const status = document.getElementById("cart-status");
+
+      if (!Number.isInteger(quantity) || quantity < 1) {
+        status.textContent =
+          "Please enter a whole-number quantity of at least 1.";
+        return;
+      }
+
+      itemCount += quantity;
+
+      status.textContent =
+        "Demo cart: " + itemCount +
+        (itemCount === 1 ? " item" : " items");
+    });
+  }
+
 });
