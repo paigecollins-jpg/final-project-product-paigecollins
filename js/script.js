@@ -1,6 +1,6 @@
 \document.addEventListener("DOMContentLoaded", function () {
 
-  // Overview and Features tabs
+
   const tabButtons = document.querySelectorAll(".tab-button");
   const tabPanels = document.querySelectorAll(".tab-panel");
 
@@ -26,7 +26,7 @@
     });
   });
 
-  // FAQ questions
+
   const faqQuestions = document.querySelectorAll(".faq-question");
 
   faqQuestions.forEach(function (question) {
@@ -53,7 +53,7 @@
     });
   });
 
-  // Signup form
+
   const signupForm = document.getElementById("signup-form");
 
   if (signupForm) {
@@ -67,7 +67,7 @@
     });
   }
 
-  // Shopping cart
+
   let itemCount = 0;
   const cartForm = document.getElementById("cart-form");
 
@@ -93,4 +93,35 @@
     });
   }
 
+});
+
+
+const faqQuestions = document.querySelectorAll(".faq-question");
+
+faqQuestions.forEach(function (question) {
+  question.addEventListener("click", function () {
+    const answerId = question.getAttribute("aria-controls");
+    const answer = document.getElementById(answerId);
+
+    const isOpen = question.getAttribute("aria-expanded") === "true";
+
+
+    faqQuestions.forEach(function (item) {
+      item.setAttribute("aria-expanded", "false");
+
+      const panel = document.getElementById(
+        item.getAttribute("aria-controls")
+      );
+
+      if (panel) {
+        panel.hidden = true;
+      }
+    });
+
+
+    if (!isOpen && answer) {
+      question.setAttribute("aria-expanded", "true");
+      answer.hidden = false;
+    }
+  });
 });
