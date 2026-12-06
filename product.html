@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Explore [Product name] from [Brand name].">
+  <title>Product | [Brand name]</title>
+  <link rel="icon" href="images/favicon.png">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js" defer></script>
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="index.html" aria-label="[Brand name] home">
+        <span class="brand-mark" aria-hidden="true">[B]</span>
+        <span>[Brand name]</span>
+      </a>
+      <nav aria-label="Main navigation">
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="product.html" aria-current="page">Product</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="section wrap product-layout">
+      <div class="gallery">
+        <img src="images/product-1.jpg" alt="[Describe the main product image]">
+        <img src="images/product-2.jpg" alt="[Describe a second product angle or detail]">
+      </div>
+
+      <div class="product-info">
+        <p class="eyebrow">Featured product</p>
+        <h1>[Product name]</h1>
+        <p class="price">[Price]</p>
+        <p>[A short product description that explains what it is and its main benefit.]</p>
+
+        <form id="cart-form" class="cart-form">
+          <label for="quantity">Quantity</label>
+          <input id="quantity" name="quantity" type="number" value="1" min="1" step="1" required>
+          <button class="button" type="submit">Add to cart</button>
+          <p id="cart-status" class="status" role="status" aria-live="polite">Demo cart: 0 items</p>
+        </form>
+
+        <section class="details-section" aria-labelledby="details-heading">
+          <h2 id="details-heading">Product details</h2>
+          <div class="tab-buttons" role="group" aria-label="Product information tabs">
+            <button type="button" class="tab-button tab-active" data-tab="overview" aria-controls="overview" aria-pressed="true">Overview</button>
+            <button type="button" class="tab-button" data-tab="features" aria-controls="features" aria-pressed="false">Features</button>
+          </div>
+          <div class="tab-panel" id="overview">
+            <p>[Describe the product, how it is used, and who it is for.]</p>
+          </div>
+          <div class="tab-panel" id="features" hidden>
+            <p>[List the product's key features, materials, dimensions, or included items.]</p>
+          </div>
+        </section>
+
+        <section class="faq-section" aria-labelledby="faq-heading">
+          <h2 id="faq-heading">Frequently asked questions</h2>
+          <button type="button" class="faq-question" aria-controls="answer-one" aria-expanded="false">[Question 1]</button>
+          <div class="faq-answer" id="answer-one" hidden><p>[Answer 1]</p></div>
+          <button type="button" class="faq-question" aria-controls="answer-two" aria-expanded="false">[Question 2]</button>
+          <div class="faq-answer" id="answer-two" hidden><p>[Answer 2]</p></div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <p>© [Year] [Brand name]</p>
+      <nav aria-label="Footer navigation">
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="product.html" aria-current="page">Product</a></li>
+        </ul>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>
