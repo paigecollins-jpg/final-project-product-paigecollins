@@ -118,12 +118,7 @@ a {
   text-transform: uppercase;
 }
 
-.nav-links a:hover,
-.nav-links a[aria-current="page"] {
-  color: #FFFFFF
-  text-decoration: underline;
-  text-underline-offset: 6px;
-}
+
 
 
 .skip-link {
@@ -340,7 +335,7 @@ select {
   border: 1px solid var(--purple);
   border-radius: 8px;
   background: var(--white);
-  color: var(--green);
+  color: var(--purple);
   font: inherit;
 }
 
@@ -605,13 +600,3 @@ select {
   margin: 15px 0;
 }
 
-.faq-section .faq-question {
-  display: block !important;
-  visibility: visible !important;
-  opacity: 1 !important;
-  background-color: #55a2c0 !important;
-  color: #663366 !important;
-  min-height: 45px;
-  width: 100%;
-  margin: 15px 0;
-}
