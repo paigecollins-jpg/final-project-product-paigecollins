@@ -339,6 +339,11 @@ select {
   font: inherit;
 }
 
+input,
+select {
+  color: var(--purple);
+}
+
 .status {
   min-height: 1.5em;
   margin-top: 14px;
