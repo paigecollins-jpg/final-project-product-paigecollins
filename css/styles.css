@@ -120,7 +120,7 @@ a {
 
 .nav-links a:hover,
 .nav-links a[aria-current="page"] {
-  color: var(--tan);
+  color: #FFFFFF
   text-decoration: underline;
   text-underline-offset: 6px;
 }
@@ -193,7 +193,7 @@ a {
 }
 
 .hero-copy .eyebrow {
-  color: var(--tan);
+  color: #FFFFFF;
 }
 
 .hero-copy h1 {
@@ -211,7 +211,7 @@ a {
   min-height: 420px;
   overflow: hidden;
   border-radius: 24px;
-  background-color: var(--tan);
+  background-color: #FFFFFF;
 }
 
 .image-placeholder img {
@@ -224,7 +224,7 @@ a {
 
 .intro-section {
   padding: 72px 64px;
-  background-color: var(--tan);
+  background-color: #FFFFFF;
 }
 
 .intro-section h2,
@@ -280,7 +280,7 @@ a {
 }
 
 .about-hero > div .eyebrow {
-  color: var(--tan);
+  color: #663366;
 }
 
 .about-hero h1 {
