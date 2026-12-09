@@ -297,12 +297,12 @@ a {
   min-height: 360px;
   object-fit: cover;
   border-radius: 24px;
-  background-color: var(--tan);
+  background-color: #FFFFFF;
 }
 
 .story-section {
   padding: 72px 64px;
-  background-color: var(--tan);
+  background-color: #FFFFFF;
 }
 
 .signup-section {
@@ -369,7 +369,7 @@ select {
   min-height: 280px;
   object-fit: cover;
   border-radius: 24px;
-  background-color: var(--tan);
+  background-color: #FFFFFF;
 }
 
 .product-info {
@@ -380,7 +380,7 @@ select {
 }
 
 .product-info .eyebrow {
-  color: var(--tan);
+  color: #FFFFFF;
 }
 
 .product-info h1 {
@@ -388,7 +388,7 @@ select {
 }
 
 .price {
-  color: var(--tan);
+  color: #FFFFFF;
   font-size: 26px;
   font-weight: 900;
 }
@@ -427,7 +427,7 @@ select {
   padding: 12px 18px;
   border: 0;
   border-radius: 30px;
-  background: var(--tan);
+  background: #FFFFFF;
   color: var(--purple);
   font: inherit;
   font-weight: 700;
